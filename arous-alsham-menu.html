@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم عروس الشام — طبرق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tajawal:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #0e0a06;
+  --ink-soft:  #1c1408;
+  --gold:      #c8a84b;
+  --gold-lt:   #e2c97e;
+  --gold-pale: #f5e9c4;
+  --ember:     #c0390b;
+  --ember-lt:  #e04a10;
+  --cream:     #faf6ee;
+  --warm-gray: #8a7d6b;
+  --line:      rgba(200,168,75,0.25);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--ink);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+body::after {
+  content:'';
+  position:fixed; inset:0; z-index:9999;
+  pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 60px 24px 80px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, #2a0e04 0%, #130601 50%, #090301 100%);
+}
+
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c8a84b' stroke-width='0.4' opacity='0.12'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Cpath d='M40 20 L60 40 L40 60 L20 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 30%, #090301 100%);
+  z-index: 1;
+}
+
+.glow-orb {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,57,11,0.18) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  z-index: 1;
+  animation: orbPulse 6s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%,100% { transform: translate(-50%,-55%) scale(1); opacity: 0.8; }
+  50%      { transform: translate(-50%,-55%) scale(1.12); opacity: 1; }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  animation: heroIn 1.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-logo {
+  width: 180px; height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 40px rgba(200,168,75,0.55)) drop-shadow(0 0 80px rgba(192,57,11,0.35));
+  animation: logoFloat 5s ease-in-out infinite;
+  margin-bottom: 32px;
+}
+
+@keyframes logoFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.hero-title-ar {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  background: linear-gradient(160deg, #f5e9c4 0%, #d4a84b 50%, #e8c86d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.hero-title-en {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  background: linear-gradient(160deg, #f5e9c4 0%, #c8a84b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+.hero-rule {
+  display: flex; align-items: center; gap: 16px;
+  margin: 28px 0 22px;
+  width: 320px; max-width: 90vw;
+}
+.hero-rule::before, .hero-rule::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.hero-rule-diamond { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 300;
+  color: var(--gold-pale);
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+  margin-bottom: 40px;
+}
+
+.hero-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.contact-pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: rgba(200,168,75,0.06);
+  color: var(--gold-pale);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.contact-pill:hover {
+  background: rgba(200,168,75,0.16);
+  border-color: var(--gold);
+  color: var(--gold-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,168,75,0.15);
+}
+.contact-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.scroll-cue {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--gold); opacity: 0.5;
+  animation: scrollCue 2.5s ease-in-out infinite;
+}
+.scroll-cue span { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; }
+.scroll-cue-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+
+@keyframes scrollCue {
+  0%,100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+  50%      { opacity: 0.8; transform: translateX(-50%) translateY(6px); }
+}
+
+/* STICKY NAV */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 500;
+  background: rgba(14,10,6,0.93);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 40px rgba(0,0,0,0.7);
+}
+
+.nav-inner {
+  display: flex; align-items: center;
+  overflow-x: auto; scrollbar-width: none;
+  padding: 0 8px; gap: 2px;
+  max-width: 1200px; margin: 0 auto;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex-shrink: 0;
+  padding: 17px 20px;
+  background: none; border: none;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--warm-gray);
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-btn::after {
+  content: '';
+  position: absolute; bottom: 0; left: 16px; right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ember), var(--gold));
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.nav-btn:hover { color: var(--gold-pale); }
+.nav-btn.active { color: var(--gold-lt); }
+.nav-btn.active::after { transform: scaleX(1); }
+
+/* SECTIONS */
+.section { display: none; }
+.section.active {
+  display: block;
+  animation: sectionIn 0.55s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes sectionIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Header */
+.sec-header {
+  padding: 64px 24px 40px;
+  text-align: center;
+  position: relative;
+}
+.sec-header-rule {
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--ember) 50%, var(--gold) 70%, transparent 100%);
+}
+.sec-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+.sec-title-ar {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  background: linear-gradient(135deg, #f5e9c4, #c8a84b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.15;
+}
+.sec-title-en {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-weight: 400;
+  color: var(--warm-gray);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* MENU GRID */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  padding: 0 20px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.item-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(200,168,75,0.025) 100%);
+  border: 1px solid rgba(200,168,75,0.13);
+  border-radius: 3px;
+  padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  overflow: hidden;
+}
+.item-card::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 3px; height: 0;
+  background: linear-gradient(to bottom, var(--gold), var(--ember));
+  transition: height 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.item-card:hover {
+  background: linear-gradient(135deg, rgba(200,168,75,0.08) 0%, rgba(192,57,11,0.05) 100%);
+  border-color: rgba(200,168,75,0.32);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(200,168,75,0.1);
+}
+.item-card:hover::before { height: 100%; }
+
+.item-name {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 600; font-size: 1rem;
+  color: var(--cream); line-height: 1.4;
+}
+
+.dots-sep {
+  flex: 1;
+  border-bottom: 1px dashed rgba(200,168,75,0.13);
+  margin: 0 12px;
+  min-width: 16px;
+}
+
+.item-price-wrap { text-align: left; flex-shrink: 0; }
+.item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem; font-weight: 700;
+  color: var(--gold-lt);
+  line-height: 1; letter-spacing: -0.02em;
+}
+.item-price-label {
+  font-size: 0.62rem; font-weight: 500;
+  color: var(--warm-gray);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-top: 2px; text-align: left;
+}
+.item-price-multi {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  color: var(--gold-lt); line-height: 1.9;
+  text-align: left;
+}
+.item-card.featured {
+  background: linear-gradient(135deg, rgba(200,168,75,0.09) 0%, rgba(200,168,75,0.03) 100%);
+  border-color: rgba(200,168,75,0.28);
+}
+.item-card.featured .item-price { color: var(--gold); }
+.no-price { color: var(--warm-gray); font-size: 0.78rem; font-style: italic; }
+
+/* SUB HEADER */
+.sub-header { text-align: center; padding: 40px 24px 24px; }
+.sub-header h3 {
+  font-family: 'Tajawal', sans-serif; font-weight: 800;
+  font-size: 1.5rem; color: var(--gold-lt);
+}
+.sub-header .sub-en {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.85rem; color: var(--warm-gray);
+  letter-spacing: 0.25em; margin-top: 4px;
+}
+.inner-rule {
+  width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 12px auto 0;
+}
+
+/* ADDITIONS */
+.additions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px; padding: 0 20px 20px;
+  max-width: 800px; margin: 0 auto;
+}
+.add-card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--line); border-radius: 3px;
+  padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: all 0.3s;
+}
+.add-card:hover { background: rgba(200,168,75,0.07); border-color: rgba(200,168,75,0.3); }
+.add-name { font-weight: 600; font-size: 0.95rem; color: var(--cream); }
+.add-price { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold-lt); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 60px 24px 40px;
+  text-align: center;
+  background: linear-gradient(to bottom, transparent, rgba(5,2,0,0.9));
+}
+.footer-logo-ar {
+  font-family: 'Tajawal', sans-serif; font-weight: 900; font-size: 1.8rem;
+  background: linear-gradient(135deg, #f5e9c4, #c8a84b);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.footer-logo-en {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.9rem; color: var(--warm-gray);
+  letter-spacing: 0.35em; text-transform: uppercase; margin-top: 4px;
+}
+.footer-diamond-rule {
+  display: flex; align-items: center; gap: 16px;
+  width: 200px; margin: 24px auto;
+}
+.footer-diamond-rule::before,.footer-diamond-rule::after {
+  content:''; flex:1; height:1px;
+}
+.footer-diamond-rule::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+.footer-diamond-rule::after  { background: linear-gradient(90deg, var(--gold), transparent); }
+.fd { width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 32px; }
+.footer-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid var(--line); border-radius: 100px;
+  color: var(--warm-gray); text-decoration: none;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.03em;
+  transition: all 0.3s;
+}
+.footer-link:hover { border-color: var(--gold); color: var(--gold-lt); background: rgba(200,168,75,0.07); }
+.footer-link svg { width: 13px; height: 13px; flex-shrink:0; }
+.footer-copy { font-size: 0.7rem; color: var(--warm-gray); letter-spacing: 0.12em; opacity: 0.4; }
+
+/* WA FLOAT */
+.wa-float {
+  position: fixed; bottom: 28px; left: 28px; z-index: 9000;
+  width: 56px; height: 56px;
+  background: #25D366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.45);
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  animation: waPop 3s ease-in-out infinite;
+}
+.wa-float:hover { transform: scale(1.1) rotate(-5deg); }
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+@keyframes waPop {
+  0%,90%,100% { box-shadow: 0 4px 24px rgba(37,211,102,0.45); }
+  95% { box-shadow: 0 4px 32px rgba(37,211,102,0.7), 0 0 0 12px rgba(37,211,102,0.1); }
+}
+
+@media (max-width: 520px) {
+  .menu-grid { grid-template-columns: 1fr; padding: 0 14px 14px; gap: 8px; }
+  .additions-grid { grid-template-columns: 1fr 1fr; padding: 0 14px 14px; }
+  .nav-btn { padding: 14px 13px; font-size: 0.76rem; }
+  .hero-logo { width: 140px; height: 140px; }
+  .item-price { font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-pattern"></div>
+  <div class="glow-orb"></div>
+  <div class="hero-content">
+    <img src="/mnt/user-data/uploads/1000233997.jpg" alt="شعار مطعم عروس الشام" class="hero-logo">
+    <div class="hero-eyebrow">Established in Tobruk · Libya</div>
+    <div class="hero-title-ar">مطعم عروس الشام</div>
+    <div class="hero-title-en">Arous Al-Sham</div>
+    <div class="hero-rule"><div class="hero-rule-diamond"></div></div>
+    <div class="hero-tagline">شاورما · مشاوي · وجبات فاخرة</div>
+    <div class="hero-contacts">
+      <a href="https://wa.me/218926664500" target="_blank" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        +218 92-6664500
+      </a>
+      <a href="https://www.facebook.com/share/1Cq8RYKz4y/" target="_blank" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        صفحتنا على فيسبوك
+      </a>
+      <a href="https://maps.google.com/?q=Tobruk+Libya+Road+2000" target="_blank" class="contact-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        طبرق — طريق 2000، خلف محطة علي حسن
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Menu</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</header>
+
+<nav class="sticky-nav" id="mainNav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('shawarma',this)">🥙 الشاورما</button>
+    <button class="nav-btn" onclick="show('grill-sw',this)">🍖 سندوتشات الجريل</button>
+    <button class="nav-btn" onclick="show('grill-box',this)">📦 بوكسات الجريل</button>
+    <button class="nav-btn" onclick="show('grill-meals',this)">🍗 وجبات المشاوي</button>
+    <button class="nav-btn" onclick="show('grill-sw2',this)">🥩 سندوتشات المشاوي</button>
+    <button class="nav-btn" onclick="show('sharqi',this)">🌯 سندوتشات شرقي</button>
+    <button class="nav-btn" onclick="show('additions',this)">✦ الإضافات</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- SHAWARMA -->
+<section class="section active" id="shawarma">
+  <div class="sec-header">
+    <div class="sec-header-rule"></div>
+    <div class="sec-label">Shawarma</div>
+    <div class="sec-title-ar">الشاورما</div>
+    <div class="sec-title-en">Freshly Grilled · Wrapped to Perfection</div>
+  </div>
+  <div class="sub-header"><h3>سندوتشات الشاورما</h3><div class="sub-en">Shawarma Sandwiches</div><div class="inner-rule"></div></div>
+  <div class="menu-grid">
+    <div class="item-card"><div class="item-name">نص شاورما</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">4</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص شاورما جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">9</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص شاورما ديبل</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">12</div><div class="item-price-label">د.ل</div></div></div>
+  </div>
+  <div class="sub-header"><h3>بوكسات الشاورما</h3><div class="sub-en">Shawarma Boxes</div><div class="inner-rule"></div></div>
+  <div class="menu-grid">
+    <div class="item-card featured"><div class="item-name">بوكس شاورما</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price-multi">30 · 40 · 50 · 60 · 70</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">بوكس عائلي</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price-multi">100 · 120 · 150</div><div class="item-price-label">د.ل</div></div></div>
+  </div>
+</section>
+
+<!-- GRILL SANDWICHES -->
+<section class="section" id="grill-sw">
+  <div class="sec-header">
+    <div class="sec-header-rule"></div>
+    <div class="sec-label">Grill Sandwiches</div>
+    <div class="sec-title-ar">سندوتشات الجريل</div>
+    <div class="sec-title-en">Charcoal Grilled · Classic Flavors</div>
+  </div>
+  <div class="menu-grid">
+    <div class="item-card"><div class="item-name">نص كبده دجاج</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">5</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص كبده دجاج جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">6</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص مفروم</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">4</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص مفروم جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">5</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص دجاج</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">2</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص دجاج جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">4</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص دجي مفروم جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">5</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص برجر</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">9</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص برجر دجاج</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">7</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص كبده وطني</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">12</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص تشيكن</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">7</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص فاهيتا</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">7</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">بوكس زنجر السعاده</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">20</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص بانيه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">7</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص زنجر</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">10</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">توست</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">12</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">مايتو</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">10</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">مايتو ديبل</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">15</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">كرسبي رول</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">12</div><div class="item-price-label">د.ل</div></div></div>
+  </div>
+</section>
+
+<!-- GRILL BOXES -->
+<section class="section" id="grill-box">
+  <div class="sec-header">
+    <div class="sec-header-rule"></div>
+    <div class="sec-label">Grill Boxes</div>
+    <div class="sec-title-ar">بوكسات الجريل</div>
+    <div class="sec-title-en">Premium Box Meals</div>
+  </div>
+  <div class="menu-grid">
+    <div class="item-card featured"><div class="item-name">بوكس فرد شيش</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">13</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">بوكس فرد كباب لحم</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">12</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">بوكس فرد طرب</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">13</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">بوكس كباب</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="no-price">يُحدَّد عند الطلب</div></div></div>
+    <div class="item-card featured"><div class="item-name">بوكس مشكل</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">120</div><div class="item-price-label">د.ل</div></div></div>
+  </div>
+</section>
+
+<!-- GRILL MEALS -->
+<section class="section" id="grill-meals">
+  <div class="sec-header">
+    <div class="sec-header-rule"></div>
+    <div class="sec-label">Grill Meals</div>
+    <div class="sec-title-ar">وجبات المشاوي</div>
+    <div class="sec-title-en">Fire-Grilled Specialties</div>
+  </div>
+  <div class="menu-grid">
+    <div class="item-card"><div class="item-name">دجاجة مشوية</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">55</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص دجاجة مشوية</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">30</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">دجاجة محمرة</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">50</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص دجاجة محمرة</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">30</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">كيلو مشكل</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">100</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">نص كيلو مشكل</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">55</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">كيلو كباب</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">90</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص كيلو كباب</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">50</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">كيلو شيش</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">110</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card featured"><div class="item-name">نص كيلو شيش</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">60</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">كيلو كبده</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">130</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص كيلو كبده</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">70</div><div class="item-price-label">د.ل</div></div></div>
+  </div>
+</section>
+
+<!-- GRILL SANDWICHES 2 -->
+<section class="section" id="grill-sw2">
+  <div class="sec-header">
+    <div class="sec-header-rule"></div>
+    <div class="sec-label">Grill Sandwiches</div>
+    <div class="sec-title-ar">سندوتشات المشاوي</div>
+    <div class="sec-title-en">Grilled Meat Sandwiches</div>
+  </div>
+  <div class="menu-grid">
+    <div class="item-card"><div class="item-name">نص كباب لحم</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">7</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص كباب لحم جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">8</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص شيش</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">8</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص شيش جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">9</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص طرب</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">9</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص طرب جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">9</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص برجر مشوي</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">7</div><div class="item-price-label">د.ل</div></div></div>
+  </div>
+</section>
+
+<!-- SHARQI -->
+<section class="section" id="sharqi">
+  <div class="sec-header">
+    <div class="sec-header-rule"></div>
+    <div class="sec-label">Sharqi Sandwiches</div>
+    <div class="sec-title-ar">سندوتشات شرقي</div>
+    <div class="sec-title-en">Eastern Classics</div>
+  </div>
+  <div class="menu-grid">
+    <div class="item-card"><div class="item-name">نص مشكل</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">4</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص مشكل جبنه</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">5</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص فلافل</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">3</div><div class="item-price-label">د.ل</div></div></div>
+    <div class="item-card"><div class="item-name">نص بطاطا</div><div class="dots-sep"></div><div class="item-price-wrap"><div class="item-price">3</div><div class="item-price-label">د.ل</div></div></div>
+  </div>
+</section>
+
+<!-- ADDITIONS -->
+<section class="section" id="additions">
+  <div class="sec-header">
+    <div class="sec-header-rule"></div>
+    <div class="sec-label">Additions</div>
+    <div class="sec-title-ar">الإضافات</div>
+    <div class="sec-title-en">Side Orders</div>
+  </div>
+  <div class="additions-grid">
+    <div class="add-card"><div class="add-name">طبق أرز</div><div class="add-price">5</div></div>
+    <div class="add-card"><div class="add-name">طبق فاصوليا</div><div class="add-price">3</div></div>
+    <div class="add-card"><div class="add-name">طبق شربه</div><div class="add-price">3</div></div>
+    <div class="add-card"><div class="add-name">طبق سلطه</div><div class="add-price">3</div></div>
+  </div>
+  <p style="text-align:center;color:var(--warm-gray);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;padding:16px 0 40px;opacity:0.5;">جميع الأسعار بالدينار الليبي</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo-ar">مطعم عروس الشام</div>
+  <div class="footer-logo-en">Arous Al-Sham · Tobruk, Libya</div>
+  <div class="footer-diamond-rule"><div class="fd"></div></div>
+  <div class="footer-links">
+    <a href="tel:+218926664500" class="footer-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 10.81a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +218 92-6664500
+    </a>
+    <a href="https://wa.me/218926664500" target="_blank" class="footer-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      واتساب
+    </a>
+    <a href="https://www.facebook.com/share/1Cq8RYKz4y/" target="_blank" class="footer-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      فيسبوك
+    </a>
+    <a href="https://maps.google.com/?q=Tobruk+Libya" target="_blank" class="footer-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      طبرق — طريق 2000
+    </a>
+  </div>
+  <div class="footer-copy">© 2025 مطعم عروس الشام · جميع الحقوق محفوظة</div>
+</footer>
+
+<a href="https://wa.me/218926664500" class="wa-float" target="_blank" aria-label="واتساب">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  const nav = document.getElementById('mainNav');
+  window.scrollTo({ top: nav.getBoundingClientRect().top + window.scrollY - 1, behavior: 'smooth' });
+  setTimeout(() => btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }), 80);
+}
+</script>
+</body>
+</html>
